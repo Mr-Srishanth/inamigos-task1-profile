@@ -1,12 +1,13 @@
 # Personal Professional Portfolio Website
 
 **InAmigos Foundation — AI Web Development Internship, Task 1**
-CIN ID: FIT/DEC26/FS22347
 
 A personal portfolio website for **Arrabola Srishanth**, built with plain
 HTML, CSS, and JavaScript — no frameworks, no build step.
 
 ## Live site
+
+https://mr-srishanth.github.io/inamigos-task1-profile/
 
 Deployed with GitHub Pages from this repository.
 
@@ -21,6 +22,9 @@ Deployed with GitHub Pages from this repository.
   certificate image and a short description
 - Contact form that emails submissions via FormSubmit
 - SEO-friendly structure: semantic HTML, meta description, Open Graph tags
+- Accessible: skip-to-content link, visible keyboard focus, reduced-motion
+  support, and the certificate modal moves focus in on open and returns it
+  to the clicked certification on close (Escape or backdrop click also closes)
 - Fully responsive layout for mobile and desktop
 - Small JavaScript touches: scroll-reveal animations, active nav highlighting,
   automatic footer year
@@ -38,7 +42,7 @@ Deployed with GitHub Pages from this repository.
 - `style.css` — warm paper theme with ink text and a single blue accent;
   layout uses CSS Grid and Flexbox with a mobile breakpoint at 640px
 - `script.js` — IntersectionObserver-based scroll reveal and nav highlighting,
-  plus the automatic footer year
+  the certificate modal, plus the automatic footer year
 
 ## Run locally
 

@@ -51,8 +51,11 @@ const modalImg = document.getElementById("modal-img");
 const modalTitle = document.getElementById("modal-title");
 const modalDate = document.getElementById("modal-date");
 const modalDesc = document.getElementById("modal-desc");
+const modalClose = document.getElementById("modal-close");
+let lastFocusedButton = null; // so focus can return here when the modal closes
 
 function openCertModal(button) {
+  lastFocusedButton = button;
   modalTitle.textContent = button.dataset.title;
   modalDate.textContent = button.dataset.date;
   modalDesc.textContent = button.dataset.desc;
@@ -68,18 +71,20 @@ function openCertModal(button) {
 
   modal.hidden = false;
   document.body.style.overflow = "hidden"; // stop background scrolling
+  modalClose.focus(); // move keyboard focus into the dialog
 }
 
 function closeCertModal() {
   modal.hidden = true;
   document.body.style.overflow = "";
+  if (lastFocusedButton) lastFocusedButton.focus(); // return focus to the cert clicked
 }
 
 document.querySelectorAll(".cert-item").forEach((button) => {
   button.addEventListener("click", () => openCertModal(button));
 });
 
-document.getElementById("modal-close").addEventListener("click", closeCertModal);
+modalClose.addEventListener("click", closeCertModal);
 
 // Close when clicking the dark backdrop (but not the card itself)
 modal.addEventListener("click", (event) => {

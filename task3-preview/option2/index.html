@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loopboard — Work, in one loop</title>
+<meta name="description" content="Loopboard is a demo SaaS website for small teams to plan tasks, track progress and ship on time.">
+<style>
+  :root{
+    --bg:#0a0c12; --panel:#11141d; --panel2:#161a26; --line:#232838;
+    --text:#eef1f8; --muted:#9aa3b8; --accent:#6c7cff; --accent2:#38d9c0;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;background:rgba(10,12,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
+  .logo svg{display:block}
+  .nav-links{display:flex;gap:32px;color:var(--muted);font-size:.95rem}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#5a6af0}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .hero{padding:96px 0 72px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% 20% auto;height:520px;background:radial-gradient(closest-side,rgba(108,124,255,.28),transparent);pointer-events:none}
+  .eyebrow{display:inline-block;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:5px 14px;font-size:.82rem;margin-bottom:26px;position:relative}
+  .eyebrow b{color:var(--accent2);font-weight:600}
+  h1{font-size:clamp(2.4rem,5.4vw,3.9rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;position:relative}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:620px;margin:22px auto 34px;color:var(--muted);font-size:1.12rem;position:relative}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+  .hero-note{margin-top:16px;color:var(--muted);font-size:.85rem;position:relative}
+  .board{margin:60px auto 0;max-width:960px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:left;box-shadow:0 40px 80px rgba(0,0,0,.45);position:relative}
+  .board-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.85rem}
+  .dots{display:flex;gap:7px}.dots span{width:11px;height:11px;border-radius:50%;background:#2a3042}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+  .col h4{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:600}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .card p{font-size:.93rem;font-weight:600;margin:0}
+  .card small{color:var(--muted);font-size:.8rem}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:8px}
+  .tag-a{background:rgba(108,124,255,.18);color:#a5b0ff}
+  .tag-b{background:rgba(56,217,192,.15);color:#6fe6d2}
+  .tag-c{background:rgba(255,176,66,.15);color:#ffc978}
+  .bar{height:6px;border-radius:3px;background:#232838;margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px}
+  section{padding:88px 0}
+  .sec-head{max-width:640px;margin-bottom:48px}
+  .sec-head .kicker{color:var(--accent2);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+  h2{font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.02em;line-height:1.15;margin:10px 0 14px}
+  .sec-head p{color:var(--muted)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feature{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .feature .icon{width:44px;height:44px;border-radius:12px;background:rgba(108,124,255,.14);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .feature h3{font-size:1.08rem;margin-bottom:8px}
+  .feature p{color:var(--muted);font-size:.95rem}
+  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .stat b{font-size:1.9rem;letter-spacing:-.02em;display:block}
+  .stat span{color:var(--muted);font-size:.88rem}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{border-top:2px solid var(--line);padding-top:22px}
+  .step::before{counter-increment:step;content:"0" counter(step);color:var(--accent);font-weight:800;font-size:.9rem;letter-spacing:.1em}
+  .step h3{margin:10px 0 8px;font-size:1.05rem}
+  .step p{color:var(--muted);font-size:.95rem}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  form{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px}
+  input,textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px 14px;font:inherit;font-size:.95rem;margin-bottom:18px}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .form-msg{color:var(--accent2);font-size:.9rem;margin-top:14px;min-height:1.2em}
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.88rem}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  @media(max-width:860px){
+    .nav-links{display:none}
+    .cols,.grid3,.steps{grid-template-columns:1fr}
+    .about,.contact{grid-template-columns:1fr;gap:36px}
+    .hero{padding:64px 0 56px}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top" aria-label="Loopboard home">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="#6c7cff"/><path d="M9 19V9h3v7.5h6V19H9z" fill="#fff"/></svg>
+        Loopboard
+      </a>
+      <div class="nav-links">
+        <a href="#services">Product</a>
+        <a href="#about">About</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn btn-primary" href="#contact">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><b>New</b> &nbsp;Boards, docs and goals in one place</span>
+      <h1>Your team's work,<br><span class="grad">in one clear loop.</span></h1>
+      <p>Loopboard helps small teams plan the week, see who is doing what, and ship on time — without ten different tools and endless status meetings.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Start free</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <p class="hero-note">Demo website built for InAmigos Task 3 · No sign-up, nothing is stored</p>
+
+      <div class="board" aria-label="Sample Loopboard board">
+        <div class="board-head">
+          <span class="dots"><span></span><span></span><span></span></span>
+          <span>Product launch · Week 4</span>
+          <span>6 of 9 done</span>
+        </div>
+        <div class="cols">
+          <div class="col">
+            <h4>To do</h4>
+            <div class="card"><span class="tag tag-c">Design</span><p>Landing page illustrations</p><small>Due Thursday</small></div>
+            <div class="card"><span class="tag tag-a">Docs</span><p>Write onboarding guide</p><small>Due Friday</small></div>
+          </div>
+          <div class="col">
+            <h4>In progress</h4>
+            <div class="card"><span class="tag tag-a">Build</span><p>Checkout flow</p><small>2 people on it</small><div class="bar"><i style="width:65%"></i></div></div>
+            <div class="card"><span class="tag tag-b">Testing</span><p>Mobile layout checks</p><small>Almost there</small><div class="bar"><i style="width:85%"></i></div></div>
+          </div>
+          <div class="col">
+            <h4>Done</h4>
+            <div class="card"><span class="tag tag-b">Shipped</span><p>Login with email code</p><small>Live since Monday</small></div>
+            <div class="card"><span class="tag tag-b">Shipped</span><p>Weekly summary mail</p><small>Live since Tuesday</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Product</span>
+        <h2>Everything a small team needs, nothing it doesn't</h2>
+        <p>Three simple tools that work together, so planning, doing and reporting happen in the same place.</p>
+      </div>
+      <div class="grid3">
+        <article class="feature">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a5b0ff" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="5" height="13" rx="1"/></svg></div>
+          <h3>Boards that stay tidy</h3>
+          <p>Drag tasks between columns, set owners and due dates, and see the whole week at a glance. Old cards archive themselves.</p>
+        </article>
+        <article class="feature">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a5b0ff" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M9 12h6M9 16h6"/></svg></div>
+          <h3>Docs next to the work</h3>
+          <p>Notes, specs and decisions live on the same card as the task, so nobody hunts through chats to find why something changed.</p>
+        </article>
+        <article class="feature">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a5b0ff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <h3>Goals you can see</h3>
+          <p>Link tasks to a monthly goal and watch progress move on its own. One honest number instead of a status meeting.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <span class="kicker" style="color:var(--accent2);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase">About</span>
+        <h2>Built for teams of two to twenty</h2>
+        <p>Loopboard started as a simple idea: small teams don't need heavy project software, they need one shared picture of the work. We keep the product small on purpose — every feature has to earn its place.</p>
+        <p>This page is a demo concept created for a learning task, so the numbers beside it are sample figures, not real company results.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3</b><span>tools in one workspace</span></div>
+        <div class="stat"><b>5 min</b><span>to set up a first board</span></div>
+        <div class="stat"><b>2–20</b><span>team size it is designed for</span></div>
+        <div class="stat"><b>0</b><span>status meetings needed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How it works</span>
+        <h2>From messy week to clear plan</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Add the work</h3><p>Drop tasks on the board, give each one an owner and a date. It takes minutes, not a workshop.</p></div>
+        <div class="step"><h3>Move it along</h3><p>Cards move from to-do to done. Everyone sees the same board, so updates happen by themselves.</p></div>
+        <div class="step"><h3>Review the loop</h3><p>Friday's summary shows what shipped and what slipped, ready for next week's plan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <span class="kicker" style="color:var(--accent2);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase">Contact</span>
+        <h2>Try Loopboard with your team</h2>
+        <p style="color:var(--muted)">Tell us a little about your team and we will set up a demo workspace. This form is a front-end demo — it checks your entries but does not send or store anything.</p>
+      </div>
+      <form id="demo-form" novalidate>
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" placeholder="e.g. Ananya Rao" required>
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" placeholder="you@company.com" required>
+        <label for="size">Team size</label>
+        <select id="size" name="size">
+          <option>2–5 people</option>
+          <option>6–10 people</option>
+          <option>11–20 people</option>
+        </select>
+        <label for="msg">What do you want to organise?</label>
+        <textarea id="msg" name="msg" rows="3" placeholder="A short line is enough"></textarea>
+        <button class="btn btn-primary" type="submit" style="width:100%">Request a demo</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Loopboard (demo concept)</span>
+    <span>Built with AI tools for InAmigos Task 3 · AI Website Generation</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('demo-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var msg = document.getElementById('form-msg');
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      msg.textContent = 'Please add your name and a valid email.';
+      msg.style.color = '#ffc978';
+      return;
+    }
+    msg.style.color = '';
+    msg.textContent = 'Thanks, ' + name + '. Demo only — nothing was sent or stored.';
+  });
+</script>
+</body>
+</html>

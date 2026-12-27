@@ -44,6 +44,11 @@ Deployed with GitHub Pages from this repository.
 - `script.js` — IntersectionObserver-based scroll reveal and nav highlighting,
   the certificate modal, plus the automatic footer year
 
+## Discoverability
+
+- `robots.txt` allows search engines to crawl the site and points them to the sitemap.
+- `sitemap.xml` lists the live portfolio URL so search engines can find and index it.
+
 ## Run locally
 
 Open `index.html` in any browser, or serve the folder:

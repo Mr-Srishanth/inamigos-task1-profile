@@ -2,6 +2,7 @@
 // 1. Footer year updates automatically
 // 2. Sections fade in as you scroll to them
 // 3. Nav link highlights for the section currently on screen
+// 4. Certificate modal (focus moves in, Tab stays inside, focus returns)
 
 // 1. Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -91,7 +92,28 @@ modal.addEventListener("click", (event) => {
   if (event.target === modal) closeCertModal();
 });
 
-// Close with the Escape key
+// Escape closes the modal. Tab is trapped inside it, so keyboard
+// focus cannot wander into the page behind the dialog (aria-modal).
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !modal.hidden) closeCertModal();
+  if (modal.hidden) return;
+
+  if (event.key === "Escape") {
+    closeCertModal();
+    return;
+  }
+
+  if (event.key !== "Tab") return;
+
+  const focusable = modal.querySelectorAll("button, a[href]");
+  if (focusable.length === 0) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+    event.preventDefault();
+    first.focus();
+  }
 });

@@ -23,8 +23,10 @@ Deployed with GitHub Pages from this repository.
   certificate image and a short description
 - Contact form that emails submissions via FormSubmit
 - SEO-friendly structure: semantic HTML, meta description, Open Graph tags
-- Accessible: skip-to-content link, visible keyboard focus, reduced-motion
-  support, and the certificate modal moves focus in on open, keeps Tab
+- Accessible: skip-to-content link that moves keyboard focus to the main
+  content, visible keyboard focus, reduced-motion support (scroll-reveal
+  animation is disabled for visitors who prefer reduced motion), and the
+  certificate modal moves focus in on open, keeps Tab
   focus inside the dialog, and returns focus to the clicked certification
   on close (Escape or backdrop click also closes)
 - Fully responsive layout for mobile and desktop

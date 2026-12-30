@@ -440,6 +440,20 @@ a:hover {
   transform: none;
 }
 
+/* If the visitor prefers reduced motion, show sections straight away
+   instead of fading/sliding them in, and do not animate the skip link. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .skip-link {
+    transition: none;
+  }
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {

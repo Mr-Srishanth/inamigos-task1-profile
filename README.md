@@ -30,6 +30,10 @@ Deployed with GitHub Pages from this repository.
   focus inside the dialog, and returns focus to the clicked certification
   on close (Escape or backdrop click also closes)
 - Fully responsive layout for mobile and desktop
+- Print-friendly: printing or saving as PDF hides the navigation,
+  contact form and modal, forces scroll-reveal sections visible
+  (so unscrolled sections do not print blank), and prints the
+  full URL next to external links
 - Small JavaScript touches: scroll-reveal animations, active nav highlighting,
   automatic footer year
 

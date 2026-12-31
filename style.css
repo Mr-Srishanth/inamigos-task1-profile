@@ -492,3 +492,42 @@ a:hover {
     padding: 22px;
   }
 }
+
+/* ---------- Printing / Save as PDF ---------- */
+
+/* Recruiters sometimes print or save a portfolio as PDF. Without this,
+   sections that have not scrolled into view yet would print blank
+   (they start transparent for the scroll-reveal animation), and the
+   navigation, contact form and modal would waste space on paper. */
+@media print {
+  .site-header,
+  .skip-link,
+  .contact-form,
+  .cert-hint,
+  .modal-overlay {
+    display: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  /* Paper cannot be clicked, so show where external links go. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  .section,
+  .project {
+    break-inside: avoid;
+  }
+}

@@ -22,7 +22,9 @@ Deployed with GitHub Pages from this repository.
 - Certifications list — click any certification to open a modal with the
   certificate image and a short description
 - Contact form that emails submissions via FormSubmit
-- SEO-friendly structure: semantic HTML, meta description, Open Graph tags
+- SEO-friendly structure: semantic HTML, meta description, Open Graph and
+  Twitter card tags, plus JSON-LD `Person` structured data (name, college,
+  skills, GitHub/LinkedIn profiles) so search engines can identify the page owner
 - Accessible: skip-to-content link that moves keyboard focus to the main
   content, visible keyboard focus, reduced-motion support (scroll-reveal
   animation is disabled for visitors who prefer reduced motion), and the
